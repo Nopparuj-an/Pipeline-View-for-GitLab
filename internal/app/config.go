@@ -25,7 +25,7 @@ func parseFlags() *config {
 	flag.StringVar(&cfg.token, "token", "", "GitLab API token (default: $GITLAB_TOKEN)")
 	flag.StringVar(&cfg.group, "group-id", "", "group ID or full path")
 	flag.StringVar(&include, "include", "", "comma-separated project-name patterns to include, e.g. 'web-*,api-*'")
-	flag.StringVar(&exclude, "exclude", "", "comma-separated project-name patterns to exclude")
+	flag.StringVar(&exclude, "exclude", "", "comma-separated project-name patterns to exclude (takes precedence over --include)")
 	flag.BoolVar(&cfg.hideSkipped, "hide-skipped", false, "hide skipped jobs (toggle with s)")
 	flag.DurationVar(&cfg.fast, "interval", 2*time.Second, "refresh interval while pipelines are active")
 	flag.DurationVar(&cfg.idle, "idle-interval", 10*time.Second, "refresh interval when everything is finished")

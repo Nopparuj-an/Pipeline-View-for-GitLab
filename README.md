@@ -51,7 +51,7 @@ export GITLAB_TOKEN=glpat-xxxxxxxx
 | `--group-id` | | Group ID or full path (required). |
 | `--token` | `$GITLAB_TOKEN` | API token. |
 | `--include` | | Comma-separated project name globs to show, e.g. `web-*,api-*`. |
-| `--exclude` | | Comma-separated project name globs to hide. |
+| `--exclude` | | Comma-separated project name globs to hide. Exclusions take precedence over `--include`. |
 | `--interval` | `2s` | Refresh interval while pipelines are active. |
 | `--idle-interval` | `10s` | Refresh interval when everything has finished. |
 | `--compact` | off | Start in the compact (unboxed) layout. |

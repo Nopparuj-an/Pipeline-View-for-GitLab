@@ -1,3 +1,4 @@
 .env
 pipeline
 pipeline.exe
+.DS_Store

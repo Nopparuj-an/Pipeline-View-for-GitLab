@@ -51,9 +51,9 @@ func run(m *model) int {
 		fmt.Fprintln(os.Stderr, "pipeline:", err)
 		return 1
 	}
-	os.Stdout.WriteString("\x1b[?1049h\x1b[?25l\x1b[2J\x1b[?1003h\x1b[?1006h") // alternate screen, mouse clicks, wheel and motion
+	os.Stdout.WriteString("\x1b[22;0t\x1b]0;Pipeline View\x07\x1b[?1049h\x1b[?25l\x1b[2J\x1b[?1003h\x1b[?1006h") // save title, alternate screen, mouse clicks, wheel and motion
 	defer func() {
-		os.Stdout.WriteString("\x1b[?1006l\x1b[?1003l\x1b[?25h\x1b[?1049l")
+		os.Stdout.WriteString("\x1b[?1006l\x1b[?1003l\x1b[?25h\x1b[?1049l\x1b[23;0t")
 		restore()
 	}()
 

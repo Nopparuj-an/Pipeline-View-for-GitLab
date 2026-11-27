@@ -111,7 +111,7 @@ func (c *client) get(ctx context.Context, path string, v any) (string, error) {
 }
 
 func listProjects(ctx context.Context, c *client, cfg *config) ([]Project, error) {
-	var out []Project
+	out := []Project{} // a successful empty refresh must replace the previous list
 	for page := "1"; page != ""; {
 		var ps []Project
 		next, err := c.get(ctx, fmt.Sprintf("/groups/%s/projects?include_subgroups=true&simple=true&archived=false&per_page=100&page=%s",
@@ -120,10 +120,10 @@ func listProjects(ctx context.Context, c *client, cfg *config) ([]Project, error
 			return nil, err
 		}
 		for _, p := range ps {
-			if len(cfg.include) > 0 && !matchAny(p.Name, cfg.include) {
+			if matchAny(p.Name, cfg.exclude) {
 				continue
 			}
-			if matchAny(p.Name, cfg.exclude) {
+			if len(cfg.include) > 0 && !matchAny(p.Name, cfg.include) {
 				continue
 			}
 			out = append(out, p)
